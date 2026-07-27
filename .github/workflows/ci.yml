@@ -31,11 +31,11 @@ jobs:
       - name: Run mlflow project
         working-directory: MLProject
         run: |
-          mlflow run . --env-manager=local
+          mlflow run . --env-manager=local --experiment-name "Eksperimen_Titanic_Muhammad-Ramdan"
 
       - name: Get latest MLflow run_id
         working-directory: MLProject
         run: |
-          RUN_ID=$(python -c "import mlflow; client = mlflow.tracking.MlflowClient(); runs = client.search_runs(experiment_ids=['0'], order_by=['attribute.start_time DESC'], max_results=1); print(runs[0].info.run_id)")
+          RUN_ID=$(python -c "import mlflow; client = mlflow.tracking.MlflowClient(); exp = client.get_experiment_by_name('Eksperimen_Titanic_Muhammad-Ramdan'); runs = client.search_runs(experiment_ids=[exp.experiment_id], order_by=['attribute.start_time DESC'], max_results=1); print(runs[0].info.run_id)")
           echo "RUN_ID=$RUN_ID" >> $GITHUB_ENV
           echo "Latest run_id: $RUN_ID"
